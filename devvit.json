@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "moxpal-app",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Lanterna: start new season",
+        "description": "Lanterna moderator tool",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/start-season"
+      },
+      {
+        "label": "Lanterna: advance to next night",
+        "description": "Lanterna moderator tool",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/advance-night"
+      },
+      {
+        "label": "Lanterna: trigger season finale",
+        "description": "Lanterna moderator tool",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/trigger-finale"
+      },
+      {
+        "label": "Lanterna: seed demo garden",
+        "description": "Lanterna moderator tool",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/seed-demo"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "moxpal_app_dev"
+  },
+  "scheduler": {
+    "tasks": {
+      "new-night": {
+        "endpoint": "/internal/scheduler/new-night",
+        "cron": "0 12 * * *"
+      }
+    }
+  },
+  "forms": {
+    "confirmNewSeason": "/internal/form/confirm-new-season",
+    "confirmFinale": "/internal/form/confirm-finale"
+  }
+}

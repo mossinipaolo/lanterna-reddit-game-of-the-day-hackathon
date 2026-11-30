@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource/bricolage-grotesque/400.css';
+@import '@fontsource/bricolage-grotesque/500.css';
+
+@theme {
+  --color-night: #0d1626;
+  --color-silhouette: #142036;
+  --color-lantern: #f3c969;
+  --color-common: #5ee6c8;
+  --color-uncommon: #9db7ff;
+  --color-rare: #f28ac0;
+  --color-ink: #e9e4d4;
+  --color-ink-muted: #9fb2c8;
+  --color-oil-empty: #2a3550;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-ui: 'Bricolage Grotesque', system-ui, sans-serif;
+  --animate-pop: pop 420ms cubic-bezier(0.2, 1.6, 0.4, 1);
+
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.45);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+html,
+body {
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  overscroll-behavior: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

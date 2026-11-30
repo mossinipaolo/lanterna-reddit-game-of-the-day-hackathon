@@ -1,0 +1,6 @@
+node_modules
+.DS_Store
+dist
+.env
+# demo video for Devpost: too big for git, uploaded to YouTube instead
+docs/media/*.mp4
